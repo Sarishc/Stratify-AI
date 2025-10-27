@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Stratify AI Design System */
+:root {
+  --background: #0B0B0F;
+  --foreground: #E5E7EB;
+  --primary: #A7E8E8;
+  --primary-foreground: #0B0B0F;
+  --secondary: #7C3AED;
+  --secondary-foreground: #FFFFFF;
+  --muted: #374151;
+  --muted-foreground: #9CA3AF;
+  --accent: #A7E8E8;
+  --accent-foreground: #0B0B0F;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #374151;
+  --input: #374151;
+  --ring: #A7E8E8;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  :root {
+    --background: 11 11 15; /* #0B0B0F */
+    --foreground: 229 231 235; /* #e5e7eb */
+    --card: 17 24 39; /* #111827 */
+    --card-foreground: 249 250 251; /* #f9fafb */
+    --popover: 17 24 39; /* #111827 */
+    --popover-foreground: 249 250 251; /* #f9fafb */
+    --primary: 124 58 237; /* #7c3aed */
+    --primary-foreground: 255 255 255; /* #ffffff */
+    --secondary: 99 102 241; /* #6366f1 */
+    --secondary-foreground: 255 255 255; /* #ffffff */
+    --muted: 55 65 81; /* #374151 */
+    --muted-foreground: 156 163 175; /* #9ca3af */
+    --accent: 139 92 246; /* #8b5cf6 */
+    --accent-foreground: 255 255 255; /* #ffffff */
+    --destructive: 239 68 68; /* #ef4444 */
+    --destructive-foreground: 255 255 255; /* #ffffff */
+    --border: 31 41 55; /* #1f2937 */
+    --input: 31 41 55; /* #1f2937 */
+    --ring: 124 58 237; /* #7c3aed */
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-6xl lg:text-7xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-600 via-purple-500 to-indigo-500 bg-clip-text text-transparent;
+  }
+  
+  .gradient-bg {
+    @apply bg-gradient-to-br from-violet-600/20 via-purple-500/20 to-indigo-500/20;
+  }
+  
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .scroll-reveal {
+    @apply opacity-0 translate-y-8;
+  }
+  
+  .scroll-reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border-2 border-violet-600 text-violet-400 hover:bg-violet-600 hover:text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+  
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .transform-gpu {
+    transform: translateZ(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7c3aed;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+/* Smooth animations */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Loading animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Gradient animation */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Custom focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-gray-900;
+}
+
+/* File upload area */
+.upload-area {
+  @apply border-2 border-dashed border-gray-600 rounded-lg p-8 text-center transition-colors hover:border-violet-500 hover:bg-violet-500/5;
+}
+
+.upload-area.dragover {
+  @apply border-violet-500 bg-violet-500/10;
+}
+
+/* Status indicators */
+.status-success {
+  @apply bg-green-900/20 text-green-400 border-green-800;
+}
+
+.status-warning {
+  @apply bg-yellow-900/20 text-yellow-400 border-yellow-800;
+}
+
+.status-error {
+  @apply bg-red-900/20 text-red-400 border-red-800;
+}
+
+.status-info {
+  @apply bg-blue-900/20 text-blue-400 border-blue-800;
+}
+
+/* Custom utility classes */
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-20 md:py-32;
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-sm border border-white/10;
+}
+
+.hover-lift {
+  @apply transition-all duration-300 hover:transform hover:scale-105 hover:shadow-2xl;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-black bg-[#A7E8E8] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-[#8DD8D8] hover:scale-105;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-[#A7E8E8] border-2 border-[#A7E8E8] rounded-full hover:bg-[#A7E8E8] hover:text-black transition-all duration-300 hover:scale-105;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-[#A7E8E8] to-[#7C3AED] bg-clip-text text-transparent;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Additional Stratify AI utility classes */
+.text-gradient {
+  @apply bg-gradient-to-r from-[#A7E8E8] via-[#7C3AED] to-[#A7E8E8] bg-clip-text text-transparent;
+}
+
+.hero-gradient {
+  @apply bg-gradient-to-br from-[#A7E8E8]/10 via-[#7C3AED]/10 to-[#A7E8E8]/10;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:transform hover:scale-105 hover:shadow-2xl hover:shadow-[#A7E8E8]/20 hover:border-[#A7E8E8]/50;
+}
+
+.mint-glow {
+  @apply shadow-lg shadow-[#A7E8E8]/20;
+}
+
+.purple-glow {
+  @apply shadow-lg shadow-[#7C3AED]/20;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-gradient {
+  animation: gradient 3s ease infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
