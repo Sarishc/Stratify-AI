@@ -1,0 +1,22 @@
+[tool.ruff]
+line-length = 180
+target-version = "py312"
+exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "DTZ", "RUF100", "PLC0415"]
+ignore = ["S101", "DTZ011"]  # asserts; date.today() is the business date on purpose
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "DTZ", "PLC0415"]
+"tests/conftest.py" = ["E402"]
+"evals/*" = ["S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
