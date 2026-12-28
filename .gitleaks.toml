@@ -1,0 +1,28 @@
+# Secret scanning. Run it with `make secrets`; CI runs it on every pull request.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "stratify-api-key"
+description = "Stratify API key"
+regex = '''strat_[A-Za-z0-9_-]{43}'''
+keywords = ["strat_"]
+
+[[rules]]
+id = "assigned-fernet-key"
+description = "Encryption key written into a file"
+regex = '''(?i)(?:ENCRYPTION_KEY|FERNET_KEY)\w*["']?\s*[:=]\s*["']?([A-Za-z0-9_-]{43}=)'''
+secretGroup = 1
+keywords = ["encryption_key", "fernet_key"]
+[[rules.allowlists]]
+description = "All zeros: used where a start-up needs any key"
+regexes = ['''^A{43}=$''']
+
+[[allowlists]]
+description = "Values that mark themselves as fake"
+regexes = ['''sk_test_placeholder''', '''whsec_(ci_only|local_only_for_tests|test\w*)''',
+    '''MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=''']  # the digits 0-9 in a row, used by the tests
+
+[[allowlists]]
+description = "Build output and downloads, which are never committed"
+paths = ['''(^|/)(\.next|node_modules|\.venv)/''', '''^backend/data/''']

@@ -1,0 +1,38 @@
+name: Deploy
+# Staging follows main after CI passes. Production is started by hand and waits for approval in its GitHub environment.
+# Nothing happens until the variable DEPLOY_HOST exists in the environment. Setup: docs/market-readiness/DEPLOYMENT_PLAN.md
+on:
+  workflow_run: { workflows: [CI], types: [completed], branches: [main] }
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], default: staging }
+      version: { description: "Tag or commit", required: true }
+permissions: { contents: read }
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: ${{ inputs.environment || 'staging' }}
+    concurrency: { group: "deploy-${{ inputs.environment || 'staging' }}", cancel-in-progress: false }
+    env:
+      HOST: ${{ vars.DEPLOY_HOST }}
+      VERSION: ${{ inputs.version || github.event.workflow_run.head_sha }}
+    steps:
+      - if: env.HOST == ''
+        run: echo "::notice::No server is set up for this environment, so nothing was deployed."
+      - if: env.HOST != ''
+        name: Run scripts/deploy.sh on the server
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}   # pinned, so the key is never offered to another machine
+        run: |
+          case "$VERSION" in *[!A-Za-z0-9._/-]*|-*|'') echo "Not a version: use a tag or a commit." >&2; exit 1 ;; esac
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "deploy@$HOST" "$VERSION"
+      - if: always()
+        run: rm -f ~/.ssh/deploy

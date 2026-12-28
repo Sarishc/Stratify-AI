@@ -1,0 +1,17 @@
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+	request_body {
+		max_size 101MB
+	}
+	# Measurements and probes are for the internal network only.
+	@internal path /metrics /healthz /readyz
+	respond @internal 404
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

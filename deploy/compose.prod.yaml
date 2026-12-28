@@ -1,0 +1,15 @@
+# Added on a server:  docker compose -f compose.yaml -f deploy/compose.prod.yaml up -d
+# Caddy obtains and renews the HTTPS certificate for SITE_ADDRESS by itself.
+services:
+  proxy:
+    ports: !override ["80:80", "443:443", "443:443/udp"]
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:?the domain, for example app.example.com}" }
+    volumes: [caddy:/data]
+  api: &logs
+    logging: { driver: json-file, options: { max-size: 20m, max-file: "10" } }
+  worker: *logs
+  scheduler: *logs
+  web: *logs
+
+volumes:
+  caddy:

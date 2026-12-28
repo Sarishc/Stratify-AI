@@ -1,0 +1,10 @@
+#!/bin/sh
+# Turned on by `make hooks`. Stops a commit that contains a secret, an .env file or private documents.
+set -eu
+if git diff --cached --name-only --diff-filter=AR | grep -E '(^|/)\.env($|\.)' | grep -v '\.example$'; then
+  echo "Refusing to commit an .env file." >&2
+  exit 1
+fi
+scripts/check-private.sh --staged
+command -v gitleaks >/dev/null || { echo "gitleaks is not installed: https://github.com/gitleaks/gitleaks" >&2; exit 1; }
+exec gitleaks git --pre-commit --staged --redact --no-banner
