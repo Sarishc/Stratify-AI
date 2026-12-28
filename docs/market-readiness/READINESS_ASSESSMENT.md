@@ -35,7 +35,7 @@ What to do about it: [OWNER_ACTIONS.md](OWNER_ACTIONS.md).
 
 | Item | State | Evidence, or what is missing |
 |---|---|---|
-| Backend tests | Verified | 371 pass; 6 more need Stripe or S3. Coverage was 89% in the pass before |
+| Backend tests | Verified | 372 pass; 6 more need Stripe or S3. Coverage was 89% in the pass before |
 | Frontend tests | Verified | 27 pass; types and lint clean |
 | Browser tests | Verified | 18 of 18 in Chromium, against the running containers |
 | Browsers other than Chromium | Incomplete | Never tried |
