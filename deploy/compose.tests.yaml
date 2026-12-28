@@ -1,0 +1,29 @@
+# Runs backend tests in throwaway containers, so nothing but Docker is needed:  scripts/test-in-docker.sh [pytest arguments]
+name: stratify-tests
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: tests-only }
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck: { test: [CMD, pg_isready, -U, postgres], interval: 2s, retries: 30 }
+  redis:
+    image: redis:7-alpine
+  tests:
+    build: ../backend
+    image: stratify-tests
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+    working_dir: /srv
+    tmpfs: [/tmp]
+    environment:
+      TEST_ADMIN_DATABASE_URL: postgresql+psycopg://postgres:tests-only@db:5432/stratify_test
+      TEST_MIGRATION_DATABASE_URL: postgresql+psycopg://stratify:stratify@db:5432/stratify_test
+      TEST_DATABASE_URL: postgresql+psycopg://stratify_app:app@db:5432/stratify_test
+      TEST_REDIS_URL: redis://redis:6379
+      PYTHONPATH: /srv:/tmp/dev
+      STRIPE_SANDBOX_KEY:   # passed on from the shell, never written down
+    volumes:
+      - ../backend/tests:/srv/tests:ro
+      - ../backend/evals:/srv/evals:ro
+      - ../backend/pyproject.toml:/srv/pyproject.toml:ro
+      - ../backend/requirements-dev.txt:/srv/requirements-dev.txt:ro
+    entrypoint: [sh, -c]

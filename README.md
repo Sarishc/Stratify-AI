@@ -1,115 +1,69 @@
 # Stratify AI
 
-An AI-powered platform that transforms unstructured financial documents into structured, queryable, and compliance-ready insights.
+Turns invoices, receipts and purchase orders into checked, approved records. Each value shows where it came from on the page, amounts are recalculated, and anything doubtful goes to a person before it is exported.
 
-## 🚀 Quick Start
+**Status:** works end to end on one machine. Not deployed, and not yet proven on real customer documents or a live Stripe account. See the [readiness assessment](docs/market-readiness/READINESS_ASSESSMENT.md).
 
-1. **Clone and setup environment:**
-   ```bash
-   git clone <repo-url>
-   cd Finsight-AI
-   cp env.example .env
-   # Edit .env with your API keys
-   ```
+## Start it
 
-2. **Run with Docker (Recommended):**
-   ```bash
-   ./scripts/run_local.sh
-   ```
+You need Docker, `make` and `openssl`.
 
-   Or manually:
-   ```bash
-   docker-compose up
-   ```
-
-3. **Access the application:**
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8000
-   - API Docs: http://localhost:8000/docs
-
-4. **Demo Credentials:**
-   - Email: demo@stratify.ai
-   - Password: demo123
-
-## 🧱 Tech Stack
-
-### Frontend
-- Next.js 14 (App Router) + TypeScript
-- Tailwind CSS + ShadCN/UI
-- Framer Motion + Recharts
-- Stripe Checkout + Supabase Auth
-
-### Backend
-- FastAPI (Python 3.11)
-- SQLAlchemy + PostgreSQL
-- LangChain/OpenAI/Anthropic LLMs
-- LayoutLMv3/Donut VLM
-- Celery + Redis
-
-### Infrastructure
-- Docker + docker-compose
-- Terraform + AWS ECS/RDS/S3
-- GitHub Actions CI/CD
-
-## 🎯 Core Features
-
-1. **Document Upload & Extraction** - Drag-drop PDFs/images → OCR + VLM pipeline
-2. **Review & Audit Trail** - Versioned records with source coordinates
-3. **ETL Connectors** - Configure destinations (Snowflake, BigQuery, Redshift, S3)
-4. **Natural Language SQL Interface** - "Show all invoices > $10K from Q3"
-5. **Human-in-the-Loop Review** - Review dashboard with approve/reject/correct
-6. **Compliance & Security** - PII redaction, SOC2/GDPR mode
-7. **Monitoring Dashboard** - Metrics and analytics
-8. **Template Marketplace** - Upload/share extraction templates
-9. **AI Chat Assistant** - "Summarize Q2 trends" with retrieval
-10. **Stripe Billing** - Usage-based pricing per document/API call
-
-## 📁 Project Structure
-
-```
-StratifyAI/
-├── frontend/          # Next.js App
-├── backend/           # FastAPI Server
-├── ml/               # ML Pipeline
-├── etl/              # ETL Connectors
-├── infra/            # Infrastructure
-├── scripts/          # Utilities
-└── README.md
-```
-
-## 🔧 Environment Variables
-
-See `env.example` for required environment variables.
-
-## 🚀 Deployment
-
-### Local Development
 ```bash
-docker-compose up
+make up      # creates .env with random secrets, builds, starts, waits until healthy
+make seed    # optional: a demo organization with 28 invented documents (prints a password)
+make launch  # what the owner still has to do before the first customer, step by step
 ```
 
-### Production (AWS)
-```bash
-cd infra/terraform
-terraform init
-terraform plan
-terraform apply
+- Application: http://localhost:3000
+- Emails it sends, caught locally: http://localhost:8025
+
+Port taken? `WEB_PORT=3200 make up`, and set `APP_URL` in `.env` to match. `make down` stops everything and keeps the data.
+
+## What it does
+
+| | |
+|---|---|
+| Upload | PDF, JPG, PNG, CSV, XLSX. Type checked by content, 20 MB, 50 pages, duplicates found |
+| Read | Embedded PDF text or text recognition for scans, then rules. No data leaves the installation |
+| Check | Totals recalculated in decimals, missing and doubtful values flagged, possible duplicate invoices held |
+| Review | Page beside values, highlighted source, corrections with history, comments, assignment |
+| Use | Search, vendors, CSV/Excel/JSON, REST API, signed webhooks, QuickBooks Online, Xero, Google Sheets, plain questions over approved records |
+| Judge | A value report: measured accuracy and checking time, estimated savings |
+| Run | Organizations, four roles, two-factor sign-in, row-level tenant isolation, audit log, retention, Stripe plans |
+
+Bank statements and financial reports are recognized and stored, but **not** extracted. The accounting connections were tested only against local stand-ins, never the real services, and stay hidden until you register an app with each provider: [INTEGRATIONS.md](docs/launch/INTEGRATIONS.md).
+
+An optional second reading by an outside AI is off by default: Claude, or any service or local model with an OpenAI-style address. It needs `AI_ENABLED=true` and a key in `.env`, **and** each organization's own opt-in. The default model, Claude Opus 5.6, needs 30-day data retention at Anthropic. It has not been tested against the live service.
+To try the same key setup from a developer's machine: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart` (the containers themselves read only `ANTHROPIC_API_KEY`).
+
+## Work on it
+
+```
+backend/    FastAPI, Celery, PostgreSQL, Redis     app/extraction is the reading engine; evals/ measures it
+frontend/   Next.js, React, Tailwind               e2e/ holds the browser tests
+deploy/     Caddy, production overrides            scripts/ setup, backup, restore
+docs/       api/openapi.json, market-readiness/, launch/
 ```
 
-## 📊 Demo Data
+`make test`, `make e2e`, `make lint`, `make types`. Setup for running tests outside containers is in [TESTING_STRATEGY.md](docs/market-readiness/TESTING_STRATEGY.md).
 
-Run the seed script to populate with sample financial documents:
-```bash
-python scripts/seed_data.py
-```
+API reference: [docs/api/openapi.json](docs/api/openapi.json); in development also at `/api/docs`.
 
-## 🤝 Contributing
+## Documents
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+[Audit of the original code](docs/market-readiness/CURRENT_STATE_AUDIT.md) ·
+[Requirements](docs/market-readiness/PRODUCT_REQUIREMENTS.md) ·
+[Architecture](docs/market-readiness/TECHNICAL_ARCHITECTURE.md) ·
+[Reading accuracy](docs/market-readiness/EVALUATION.md) ·
+[Security](docs/market-readiness/SECURITY_AUDIT.md) ·
+[Deployment and rollback](docs/market-readiness/DEPLOYMENT_PLAN.md) ·
+[Roadmap](docs/market-readiness/MARKET_READINESS_ROADMAP.md) ·
+[Risks](docs/market-readiness/RISKS_AND_BLOCKERS.md) ·
+[What the owner has to do](docs/market-readiness/OWNER_ACTIONS.md) ·
+[Readiness](docs/market-readiness/READINESS_ASSESSMENT.md) ·
+[Release and known limits](docs/launch/RELEASE_CANDIDATE.md) ·
+[Outside services](docs/launch/SERVICES.md) ·
+[Pilot plan](docs/launch/PILOT_PLAN.md) ·
+[Launch material](docs/launch/)
 
-## 📄 License
-
-MIT License - see LICENSE file for details.
+All rights reserved. No license is granted; see [LICENSING.md](docs/market-readiness/LICENSING.md) for the position and the decision that is open.

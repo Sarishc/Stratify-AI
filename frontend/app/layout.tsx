@@ -1,57 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { connection } from "next/server";
+import "@fontsource-variable/besley/wght.css";
+import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Stratify AI - Transform Financial Documents into Structured Insights",
-  description: "AI-powered platform that transforms unstructured financial documents into structured, queryable, and compliance-ready insights.",
-  keywords: "AI, document processing, financial documents, OCR, data extraction, compliance",
-  authors: [{ name: "Stratify AI Team" }],
-  creator: "Stratify AI",
-  publisher: "Stratify AI",
-  robots: "index, follow",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://stratify.ai",
-    siteName: "Stratify AI",
-    title: "Stratify AI - Transform Financial Documents into Structured Insights",
-    description: "AI-powered platform that transforms unstructured financial documents into structured, queryable, and compliance-ready insights.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    creator: "@stratifyai",
-    title: "Stratify AI - Transform Financial Documents into Structured Insights",
-    description: "AI-powered platform that transforms unstructured financial documents into structured, queryable, and compliance-ready insights.",
-  },
+  title: { default: "Stratify AI: invoices read, added up and checked", template: "%s | Stratify AI" },
+  description: "Stratify reads invoices, receipts and purchase orders, checks the arithmetic, and shows you where every value came from.",
 };
+export const viewport: Viewport = { themeColor: "#edf4e9" };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#7c3aed",
-};
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await connection(); // rendered per request, because each page carries its own script nonce
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-gray-900 text-white antialiased`}>
-        <div className="min-h-screen flex flex-col">
-          <Navbar />
-          <main className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </div>
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }

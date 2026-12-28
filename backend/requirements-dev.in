@@ -1,0 +1,8 @@
+-r requirements.in
+pytest
+pytest-cov
+ruff
+reportlab
+pip-audit
+pytest-xdist
+pytest-timeout

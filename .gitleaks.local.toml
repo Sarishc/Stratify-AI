@@ -1,0 +1,7 @@
+# For "make secrets" only: your own .env is meant to hold keys, and Git ignores it.
+# Commits are always checked with .gitleaks.toml alone, so a committed .env is still found.
+[extend]
+path = ".gitleaks.toml"
+
+[[allowlists]]
+paths = ['''^\.env$''']

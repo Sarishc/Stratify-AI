@@ -1,0 +1,8 @@
+# The known leak. The values are public and must never be used again: docs/market-readiness/CREDENTIAL_REMEDIATION.md
+e56362598f155254830e2dc98a0ff90e39135197:frontend/.env:generic-api-key:11
+e56362598f155254830e2dc98a0ff90e39135197:frontend/.env:generic-api-key:14
+e56362598f155254830e2dc98a0ff90e39135197:frontend/.env:assigned-fernet-key:11
+e56362598f155254830e2dc98a0ff90e39135197:frontend/.env:assigned-fernet-key:14
+e56362598f155254830e2dc98a0ff90e39135197:frontend/.next/server/server-reference-manifest.json:generic-api-key:4
+# Not a credential: a key that the tests make up
+afad688aaffd765784b1b6301c3a7bd06e267924:backend/tests/conftest.py:generic-api-key:25
