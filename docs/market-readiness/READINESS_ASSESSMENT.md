@@ -6,7 +6,7 @@
 |---|---|---|
 | On one machine | **Yes** | Full journey, failures, alerts, restore, release and rollback pass in containers |
 | Staging | **Prepared, not done** | Settings, release script and object storage were rehearsed locally. No server, no HTTPS yet |
-| Paid pilot | **No** | Five P0 tasks are open and all wait for the owner: customers' own documents, a real Stripe test, leaked keys, staging, legal review |
+| Paid pilot | **No** | Four P0 tasks are open and all wait for the owner: customers' own documents, a real Stripe test, staging, legal review |
 | General production | **No** | Also needs the pilot, an outside security test and live payments |
 
 What to do about it: [OWNER_ACTIONS.md](OWNER_ACTIONS.md).
@@ -25,7 +25,7 @@ What to do about it: [OWNER_ACTIONS.md](OWNER_ACTIONS.md).
 | A person approves everything | Verified | No API key can approve; nothing goes to accounting before approval |
 | Tenant isolation, sign-in, roles | Verified | Every object route and the database |
 | Hostile files | Verified, also in the container | 25 cases; the stall found this round is fixed |
-| Leaked keys dealt with | **Externally blocked** | 5 steps are yours: [checklist](CREDENTIAL_REMEDIATION.md#checklist-for-the-repository) |
+| Leaked keys dealt with | Verified as far as possible | The owner's word that they were never deployed or reused. In addition: no published code read the encryption key, and GitHub held no secrets or deployments. [Checklist](CREDENTIAL_REMEDIATION.md#checklist-for-the-repository) |
 | Stripe test mode | **Externally blocked** | Requests accepted by Stripe's mock server; needs a test key. Until this pass the instructions could not have worked on your computer; they do now |
 | Staging over HTTPS, real email | **Externally blocked** | Needs a server, a domain and an email account |
 | Outside monitor, backup at another company | **Externally blocked** | Needs accounts |
@@ -71,7 +71,7 @@ What to do about it: [OWNER_ACTIONS.md](OWNER_ACTIONS.md).
 | Frontend | 7 | 7 | 7 | Automated accessibility checks only; Chromium only |
 | Backend | 8 | 8 | 8 | Never run for days or on a server |
 | AI extraction reliability | 4 | 5 | 6 | Very good on ordinary digital invoices, which were invented. 92.6% on 37 new real ones, 74% on eleven others, all of them sent to a person. No customer document; no AI model tried |
-| Security | 6 | 7 | 7 | Self-reviewed; leaked keys in public history; no virus scan |
+| Security | 6 | 7 | 7 | Self-reviewed; old development keys remain readable in public history; no virus scan |
 | Data privacy | 6 | 6 | 7 | Consent now names company and model, and no other model can step in. Legal texts are drafts |
 | Testing | 8 | 8 | 8 | Stripe, AI and accounting are stand-ins; CI has not run on GitHub |
 | Scalability | 6 | 6 | 6 | A laptop; one machine; no failover |

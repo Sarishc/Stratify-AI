@@ -24,7 +24,7 @@ P0 blocks a paid pilot. P1 is needed to sell well. P2 sets the product apart. P3
 | [STRAT-016](#strat-016) | Real Stripe test-mode checkout | P0 | Blocked |
 | [STRAT-017](#strat-017) | Website, help, accessibility | P1 | Done |
 | [STRAT-018](#strat-018) | Security controls and review | P0 | Done |
-| [STRAT-019](#strat-019) | Leaked keys in public history | P0 | Blocked |
+| [STRAT-019](#strat-019) | Leaked keys in public history | P0 | Done |
 | [STRAT-020](#strat-020) | Backup, restore, rollback | P0 | Done |
 | [STRAT-021](#strat-021) | Continuous integration | P1 | Partly done |
 | [STRAT-022](#strat-022) | Speed and load | P1 | Done |
@@ -248,14 +248,14 @@ P0 blocks a paid pilot. P1 is needed to sell well. P2 sets the product apart. P3
 
 ## STRAT-019
 
-**Leaked keys in public history** · P0 · Blocked
+**Leaked keys in public history** · P0 · Done
 
 - **Why:** Anyone can read them.
 - **Depends on:** nothing
 - **Build:** Replace wherever used; decide on rewriting history.
 - **Accepted when:** Owner confirms.
 - **Tests:** None
-- **Evidence:** `7679bfea`: steps in CREDENTIAL_REMEDIATION.md, published key refused, secret scanning in CI and before commits. Needs the owner
+- **Evidence:** The owner confirmed on 28 December 2026: local development values, never deployed, not reused. The new version refuses the published key; new commits are scanned
 
 ## STRAT-020
 

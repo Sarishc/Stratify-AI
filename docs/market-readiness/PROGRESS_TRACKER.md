@@ -4,7 +4,7 @@ State on 28 December 2026, branch `release/1.0.0-rc.3`, made from `main` with th
 
 | Priority | Done | Partly | Blocked by the owner | Not started |
 |---|---|---|---|---|
-| P0 | 15 | | 5: real documents, Stripe, leaked keys, staging, legal | |
+| P0 | 16 | | 4: real documents, Stripe, staging, legal | |
 | P1 | 11 | 3: CI, alerts, scans | 1: accounting sandboxes | |
 | P2 | 1 | | 1: live AI test | 2: email-in, bank statements |
 | P3 | | | | 1: SSO, outside audits |

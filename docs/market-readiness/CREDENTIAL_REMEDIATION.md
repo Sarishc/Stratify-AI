@@ -122,8 +122,8 @@ Run `scripts/launch.sh keys` again and answer its last question. It notes the da
 | 2 | No secret in tracked files or new commits | | Done, repeated 28 December 2026 |
 | 3 | The published encryption key is refused at start | | Done |
 | 4 | Rotation works | | Done: rehearsed in containers, old key removed, every file opened |
-| 5 | Check whether the values were ever used | **You** | Open |
-| 6 | Replace those that were | **You** | Open |
+| 5 | Check whether the values were ever used | **You** | Done: the owner confirmed on 28 December 2026 that they were local development values, never deployed or used elsewhere |
+| 6 | Replace those that were | **You** | Not needed, see 5 |
 | 7 | Visibility | **You** | Decided on 28 December 2026: stays public. The old values stay readable, so 5 and 6 matter all the more |
 | 8 | Look for copies: GitHub, Insights, Forks | **You** | 0 forks on 28 December 2026 |
 | 9 | Decide on rewriting the history | **You** | Open; my advice is no, once 5 to 7 are done |

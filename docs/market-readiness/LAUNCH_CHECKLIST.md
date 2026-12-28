@@ -26,7 +26,7 @@ A box is ticked only where evidence exists in this repository.
 - [ ] Stripe test mode: subscribe, fail a card, upgrade, cancel
 - [ ] Staging over HTTPS; journeys and restore pass there
 - [ ] CI green on GitHub
-- [ ] Leaked keys dealt with
+- [x] Leaked keys dealt with: the owner confirmed they were never deployed or reused; the new version refuses the encryption key
 - [ ] Terms, privacy and processor agreement approved by a lawyer; draft mark removed
 - [ ] Email domain with SPF, DKIM and DMARC; confirmation mail reaches Gmail and Outlook
 - [x] Alert emails; a provoked one received locally

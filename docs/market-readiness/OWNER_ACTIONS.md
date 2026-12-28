@@ -1,6 +1,6 @@
 # What only you can do
 
-28 December 2026. Everything here needs your account, your money, your signature or your decision. Items 1, 2, 5, 7 and 8 block a paid pilot. Never paste a key into a chat, an issue or a commit.
+28 December 2026. Everything here needs your account, your money, your signature or your decision. Items 1, 2, 7 and 8 block a paid pilot. Never paste a key into a chat, an issue or a commit.
 
 **Start here.** This shows what is done, what is next and what it costs, and guides you through each step:
 
@@ -16,7 +16,7 @@ It never pushes, publishes, buys or deploys. It shows you the exact command, the
 | 2 | Stripe test key | **Yes** | 1 hour | $0 |
 | 3 | AI key and an approved sum | No | 15 minutes | About $0.10 to $5 |
 | 4 | Developer apps at Intuit, Xero, Google | No | 1 hour each | $0 to try |
-| 5 | Leaked keys: check whether they were used | **Yes** | 30 minutes | $0 |
+| 5 | Leaked keys: check whether they were used | Done 28 December 2026 | | $0 |
 | 6 | Repository: push, visibility, license | No, but do it before the first customer | 15 minutes | $0 |
 | 7 | Server, domain, email, outside monitor | **Yes** | Half a day | $24 to test, then about $65 to $85 a month |
 | 8 | Lawyer for terms, privacy, processor agreement | **Yes** | | Ask for a fixed price |
@@ -24,7 +24,7 @@ It never pushes, publishes, buys or deploys. It shows you the exact command, the
 
 | Order | Step | Item | Cost |
 |---|---|---|---|
-| 1 | `scripts/launch.sh keys` | 5 | Free |
+| 1 | `scripts/launch.sh keys` (done) | 5 | Free |
 | 2 | `scripts/launch.sh repo` | 6 | Free |
 | 3 | `scripts/launch.sh invoices` | 1 | Free |
 | 4 | `scripts/launch.sh stripe` | 2 | Free |
@@ -66,6 +66,8 @@ Optional. The built-in reader leaves little to gain on ordinary digital invoices
 Start with the one your first customer uses. Xero's free tier allows 5 connected companies. Steps for each: [INTEGRATIONS.md](../launch/INTEGRATIONS.md). One command then runs the whole check against the test company, and refuses a real one.
 
 ## 5. Leaked keys
+
+**Done.** You confirmed on 28 December 2026 that the values were only for local development, never deployed and not used elsewhere. The rest is kept for reference.
 
 The old public history holds a sign-in secret, an encryption key and a database password. Your steps are 5 to 12 of the [checklist](CREDENTIAL_REMEDIATION.md#checklist-for-the-repository). Follow step 1 of [CREDENTIAL_REMEDIATION.md](CREDENTIAL_REMEDIATION.md) to see whether they were ever used, and replace them where they were. **Decide** whether the history should be rewritten. My advice: not needed once the values are dead.
 
