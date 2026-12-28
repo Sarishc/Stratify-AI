@@ -1,0 +1,131 @@
+{
+  "fields": [
+    {
+      "name": "vendor_name",
+      "label": "Vendor",
+      "value": "Delmar Packaging",
+      "confidence": 0.95,
+      "bbox": [
+        0.0817,
+        0.0597,
+        0.3084,
+        0.0799
+      ]
+    },
+    {
+      "name": "invoice_number",
+      "label": "Document number",
+      "value": "INV-40718",
+      "confidence": 0.95,
+      "bbox": [
+        0.8369,
+        0.1099,
+        0.915,
+        0.1226
+      ]
+    },
+    {
+      "name": "issue_date",
+      "label": "Document date",
+      "value": "2026-03-17",
+      "confidence": 0.95,
+      "bbox": [
+        0.8015,
+        0.1289,
+        0.915,
+        0.1415
+      ]
+    },
+    {
+      "name": "due_date",
+      "label": "Due date",
+      "value": "2026-04-16",
+      "confidence": 0.95,
+      "bbox": [
+        0.8142,
+        0.1478,
+        0.915,
+        0.1604
+      ]
+    },
+    {
+      "name": "po_number",
+      "label": "PO number",
+      "value": "PO-2291",
+      "confidence": 0.95,
+      "bbox": [
+        0.8496,
+        0.1668,
+        0.915,
+        0.1794
+      ]
+    },
+    {
+      "name": "payment_terms",
+      "label": "Payment terms",
+      "value": "Net 30",
+      "confidence": 0.95,
+      "bbox": [
+        0.8669,
+        0.1857,
+        0.915,
+        0.1983
+      ]
+    },
+    {
+      "name": "currency",
+      "label": "Currency",
+      "value": "USD",
+      "confidence": 0.92,
+      "bbox": [
+        0.8442,
+        0.4084,
+        0.915,
+        0.4236
+      ]
+    },
+    {
+      "name": "subtotal",
+      "label": "Subtotal",
+      "value": "781.00",
+      "confidence": 0.5,
+      "bbox": [
+        0.856,
+        0.3662,
+        0.915,
+        0.3789
+      ]
+    },
+    {
+      "name": "tax",
+      "label": "Tax",
+      "value": "62.48",
+      "confidence": 0.5,
+      "bbox": [
+        0.8651,
+        0.3865,
+        0.915,
+        0.3991
+      ]
+    },
+    {
+      "name": "total",
+      "label": "Total",
+      "value": "834.48",
+      "confidence": 0.5,
+      "bbox": [
+        0.8442,
+        0.4084,
+        0.915,
+        0.4236
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "total_mismatch",
+      "field": "total",
+      "message": "Subtotal, discount, tax and shipping come to 843.48, but the total is 834.48 (difference 9.00)."
+    }
+  ]
+}
