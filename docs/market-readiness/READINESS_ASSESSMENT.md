@@ -54,7 +54,7 @@ What to do about it: [OWNER_ACTIONS.md](OWNER_ACTIONS.md).
 | Failure and recovery | Verified | Database and Redis: 503 at once, 200 within 2 s of return. Worker: noticed after about 3 minutes |
 | Release and automatic return | Verified earlier on 28 December | 1 min 50 s; its script has not changed since |
 | Object storage | Implemented, unverified | Passed earlier against a stand-in; not repeated, its code has not changed |
-| GitHub checks | Implemented, unverified | Each job was run by hand on this computer and passed; not yet on GitHub |
+| GitHub checks | Verified | All five jobs passed at the [first run](https://github.com/Sarishc/Stratify-AI/actions/runs/52401137072): 373 backend, 27 frontend and 18 browser tests, restore, secrets, packages. The deploy workflow has never run |
 | Guided setup | Implemented, unverified | `make launch`: tried with right, wrong and hostile input; no key was shown. The steps at the providers were not walked through |
 | Pilot measurement | Verified, on invented invoices | `make pilot`: a full rehearsal with 40 invented invoices and invented times. **It proves the tool, not the product** |
 | Nothing is sent out by the reader | Verified, repaired in this pass | The text-recognition library reported to Microsoft; now off, and no name was looked up in a repeat |
@@ -73,7 +73,7 @@ What to do about it: [OWNER_ACTIONS.md](OWNER_ACTIONS.md).
 | AI extraction reliability | 4 | 5 | 6 | Very good on ordinary digital invoices, which were invented. 92.6% on 37 new real ones, 74% on eleven others, all of them sent to a person. No customer document; no AI model tried |
 | Security | 6 | 7 | 7 | Self-reviewed; old development keys remain readable in public history; no virus scan |
 | Data privacy | 6 | 6 | 7 | Consent now names company and model, and no other model can step in. Legal texts are drafts |
-| Testing | 8 | 8 | 8 | Stripe, AI and accounting are stand-ins; CI has not run on GitHub |
+| Testing | 8 | 8 | 8 | Stripe, AI and accounting are stand-ins |
 | Scalability | 6 | 6 | 6 | A laptop; one machine; no failover |
 | Deployment readiness | 5 | 6 | 7 | Releases and rollback rehearsed locally; no server, domain or email provider |
 | Commercial readiness | 3 | 3 | 3 | A value report helps a pilot, but there are no customer talks, no pilot, no approved terms |

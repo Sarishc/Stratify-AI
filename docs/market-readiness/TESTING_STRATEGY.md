@@ -12,7 +12,7 @@
 | Restore | `scripts/test-restore.sh`: back up, restore into an empty installation, compare counts, open every document | 136 documents, 0 unusable, 13 s |
 | Static | Ruff, ESLint, TypeScript, actionlint, shellcheck, migration drift, pip-audit, npm audit | Clean, except the Pillow advisory |
 
-CI is written and its syntax checked, but it **has never run on GitHub**, because nothing was pushed.
+CI runs on GitHub for every pull request. All five jobs passed at the [first run](https://github.com/Sarishc/Stratify-AI/actions/runs/52401137072), 28 December 2026.
 
 One full browser run failed 5 of 17 on time limits while the test machine was overloaded (a page that normally takes under 2 s took 38 s). The same build passed 17 of 17 immediately afterwards.
 
